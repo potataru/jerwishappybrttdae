@@ -153,12 +153,12 @@
     }
     const partyRevealed=id!=='ch09.party_intro'||state.line>=4;
     if(partyRevealed&&/^ch09\.(party|talk_|repeat_|cake_intro|wish|candles|photo|credits|free_hub)/.test(id)){
-      if(id==='ch09.photo'){put('birthday-cake',P('birthday_cake_unlit'),50,51,22,{className:'birthday-cake'});for(const [who,x,y,w] of [['izzy',49,73,10],['adi',37,48,12],['lina',60,48,9.5],['wendy',81,50,9.5],['eli',22,64,15.5],['ses',74,66,11.5]])put('guest-'+who,S(who),x,y,w,{className:'party-guest party-sprite grounded'});}
+      if(id==='ch09.photo'){put('birthday-cake',P('birthday_cake_unlit'),50,51,22,{className:'birthday-cake'});for(const [who,x,y,w] of [['izzy',49,73,10],['thea',34,72,10],['adi',37,48,12],['lina',60,48,9.5],['wendy',81,50,9.5],['eli',22,64,15.5],['ses',74,66,11.5]])put('guest-'+who,S(who),x,y,w,{className:'party-guest party-sprite grounded'});}
       else{
         const gathering=/^ch09\.party/.test(id)||id==='ch09.free_hub';
         if(!/^ch09\.(talk_|repeat_|credits)/.test(id))put('birthday-cake',P(f.candles_out||!(id==='ch09.wish'||id==='ch09.cake_intro'&&at(4))?'birthday_cake_unlit':'birthday_cake_lit'),50,51,/cake_intro|wish|candles/.test(id)?34:22,{className:'birthday-cake',next:'ch09.cake_intro'});
         if(gathering||id==='ch09.cake_intro'||id==='ch09.candles'){
-          for(const [who,x,y,w] of [['izzy',49,73,10],['adi',37,48,12],['lina',60,48,9.5],['wendy',81,50,9.5],['eli',22,64,15.5],['ses',74,66,11.5]]){
+          for(const [who,x,y,w] of [['izzy',49,73,10],['thea',34,72,10],['adi',37,48,12],['lina',60,48,9.5],['wendy',81,50,9.5],['eli',22,64,15.5],['ses',74,66,11.5]]){
             if(s.lines?.[line]?.speaker===who)continue;
             put('guest-'+who,S(who),x,y,w,{className:'party-guest party-sprite grounded',next:['ch09.talk_'+who,'ch09.repeat_'+who]});
           }
@@ -238,7 +238,7 @@
         const card=document.createElement('figure');
         card.className='final-photo-frame';
         const img=document.createElement('img');
-        img.src='assets/story/illustrations/final_group_photo.jpg';
+        img.src='assets/story/illustrations/final_group_photo.webp';
         img.alt='Общее праздничное фото друзей';
         const cap=document.createElement('figcaption');
         cap.textContent='С днём рождения, Джервис! ✦ Зимний вечер';

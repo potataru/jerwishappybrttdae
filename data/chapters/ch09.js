@@ -743,6 +743,19 @@ window.JERVIS.chapters.ch09 = {
           }
         },
         {
+          "id": "Поговорить__Ретея_Хьюз",
+          "text": "Поговорить: Ретея Хьюз",
+          "next": "ch09.talk_thea",
+          "conditions": {
+            "not": {
+              "eq": [
+                "flags.party_talk_thea",
+                true
+              ]
+            }
+          }
+        },
+        {
           "id": "Поговорить__Изабелла_Моррей",
           "text": "Поговорить: Изабелла Моррей",
           "next": "ch09.talk_izzy",
@@ -1997,23 +2010,23 @@ window.JERVIS.chapters.ch09 = {
     "ch09.talk_thea": {
       "id": "ch09.talk_thea",
       "type": "dialogue",
-      "title": "День рождения",
-      "background": "birthday_room_evening",
       "lines": [
         {
-          "id": "ch09.talk_thea.return",
-          "speaker": "narrator",
-          "emotion": "neutral",
-          "text": "Ты вернулся к друзьям."
+          "speaker": "thea",
+          "emotion": "smile",
+          "text": "Дорогой Джервис!\nПоздравляю тебя с днём рождения и желаю всего самого чудесного, что только можно придумать для того светлого человека, как ты!\nПусть я давно не заглядывал на форум, но всегда вспоминаю тебя с большой теплотой, твои советы, шутки и легендарное пение навсегда останутся в моем сердце, спасибо, что ты есть!",
+          "id": "ch09.talk_thea.l01"
         }
       ],
+      "title": "Сюрприз",
       "next": "ch09.party_hub",
-      "redirects": [
+      "background": "birthday_room_dialogue_evening",
+      "effects": [
         {
-          "next": "ch09.party_hub"
+          "set": "flags.party_talk_thea",
+          "value": true
         }
-      ],
-      "legacyRedirect": "ch09.party_hub"
+      ]
     },
     "ch09.thea_choice1": {
       "id": "ch09.thea_choice1",
