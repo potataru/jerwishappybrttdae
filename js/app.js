@@ -295,7 +295,7 @@
     $('line-text').textContent=(s.text||'')+(mirrors?` Луч проходит ${aligned} из 3 зеркал.`:'');
     $('accessible-text').textContent=s.text||'';
     $('advance').disabled=true;
-    $('continue-hint').textContent='Выберите действие';
+    $('continue-hint').textContent=s.id==='ch09.party_hub'?'Коснитесь фигурки, чтобы поговорить':'Выберите действие';
     $('choices').replaceChildren();$('choices').classList.toggle('mirror-actions',mirrors);
     if(s.id==='ch04.rune_hub')$('choices').append(runeProgress());
     if(mirrors){
@@ -304,6 +304,7 @@
       $('choices').append(beam);
     }
     for(const a of (s.actions||[]).filter(a=>M.matches(state,a.conditions))){
+      if(s.id==='ch09.party_hub'&&/^ch09\.(talk_|repeat_)/.test(a.next||''))continue;
       const b=el('button','choice',a.text);b.dataset.action=a.id;
       if(mirrors&&a.text.startsWith('Повернуть зеркало ')){
         const n=Number(a.text.slice(-1)),part=['left','center','right'][n-1],position=state.puzzles['mirror'+n]?2:1;
