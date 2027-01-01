@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#192722">
+<meta name="description" content="JERVIS — уютная интерактивная новелла. Главы I–IX.">
+<title>История одного утра</title>
+<link rel="icon" href="assets/sprites/eli.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script defer src="data/registry.js"></script>
+<script defer src="data/chapters/ch01.js"></script>
+<script defer src="data/chapters/ch02.js"></script>
+<script defer src="data/chapters/ch03.js"></script>
+<script defer src="data/chapters/ch04.js"></script>
+<script defer src="data/chapters/ch05.js"></script>
+<script defer src="data/chapters/ch06.js"></script>
+<script defer src="data/chapters/ch07.js"></script>
+<script defer src="data/chapters/ch08.js"></script>
+<script defer src="data/chapters/ch09.js"></script>
+<script defer src="js/model.js"></script>
+<script defer src="js/scene_visuals.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<main id="app" aria-label="JERVIS — интерактивная новелла">
+  <div id="backdrop" aria-hidden="true"></div><img id="background" alt="" aria-hidden="true"><div id="atmosphere" aria-hidden="true"></div>
+  <div id="scene-fade" aria-hidden="true"></div>
+  <div id="world" hidden></div>
+  <img id="story-art" alt="" aria-hidden="true" hidden>
+  <div id="scene-visuals" aria-label="Предметы и персонажи сцены"></div>
+  <header id="topbar" hidden>
+    <button id="menu-button" class="icon-button" aria-label="Открыть меню"><span aria-hidden="true">☰</span></button>
+    <div class="location-heading"><span id="chapter-label" class="eyebrow">ГЛАВА I · УТРО</span><h1 id="location-title"></h1></div>
+    <button id="journal-button" class="icon-button" aria-label="Открыть дневник" hidden><span aria-hidden="true">☷</span></button>
+    <button id="map-button" class="icon-button" aria-label="Карта Мародёров" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></svg></button>
+  </header>
+  <div id="overview-footer" hidden><p id="overview-caption"></p><p id="overview-hint"></p><button id="open-map" class="map-cta" hidden><span aria-hidden="true">⌘</span> Развернуть карту <span aria-hidden="true">→</span></button></div>
+  <section id="conversation" aria-label="Диалог" hidden>
+    <button id="book-toggle" type="button" hidden aria-label="Закрыть книгу">×</button>
+    <div id="portrait-wrap" aria-hidden="true"><img id="portrait" alt=""></div>
+    <div id="dialogue-card"><div class="speaker-row"><span class="speaker-mark" aria-hidden="true">✦</span><span id="speaker"></span><span id="line-kind"></span></div>
+      <button id="advance" aria-label="Показать реплику целиком"><span id="line-text" aria-hidden="true"></span><span id="accessible-text" class="sr-only"></span><span id="continue-hint" aria-hidden="true"></span></button>
+      <div id="choices" aria-label="Выбор ответа"></div>
+    </div>
+  </section>
+  <section id="map-screen" aria-label="Карта Мародёров" hidden>
+    <div id="map-content">
+      <div class="map-header"><h2>Карта Мародёров</h2></div>
+      <div id="map-scroll" aria-label="Карта замка и окрестностей целиком"><div id="map-canvas"><img src="assets/ui/map.webp" alt="План замка и окрестностей"><div id="map-points"></div></div></div>
+      <div id="map-destinations" aria-label="Доступные локации"></div>
+    </div>
+    <div class="map-footer"><p><span id="map-current-label">Вы здесь:</span> <strong id="map-current"></strong></p><button id="close-map" class="secondary">Свернуть карту</button></div>
+  </section>
+  <section id="title-screen" aria-label="Главное меню">
+    <div class="title-top"><span class="small-star">✦</span><span class="eyebrow">ИНТЕРАКТИВНАЯ НОВЕЛЛА</span></div>
+    <div class="book-cover"><div class="book-inscription"><span class="book-rule">✦</span><h1>История<br>одного утра</h1><span class="chapter-number">ДЛЯ ДЖЕРВИСА</span><div class="book-flower" aria-hidden="true">❦</div></div></div>
+    <div class="title-actions"><button id="continue-game" class="primary" hidden>Продолжить историю <span>→</span></button><button id="new-game" class="primary">Начать историю <span>→</span></button><button id="title-settings" class="text-button">Настройки</button><p class="title-note">Зимняя история о дружбе<br>и маленьких приключениях</p></div>
+  </section>
+  <section id="end-screen" aria-label="Конец первой главы" hidden><span class="eyebrow">ГЛАВА ПЕРВАЯ ЗАВЕРШЕНА</span><div class="end-ornament" aria-hidden="true">❦</div><h2></h2><p></p><div class="end-actions"><button id="end-menu" class="primary">Вернуться в меню</button><button id="end-restart" class="secondary">Начать заново</button></div></section>
+  <div id="toast" role="status" hidden></div><dialog id="modal"><div id="modal-content"></div></dialog>
+  <noscript>Для запуска новеллы включите JavaScript в браузере.</noscript>
+</main>
+</body></html>

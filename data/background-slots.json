@@ -1,0 +1,154 @@
+{
+  "corridor_day": {
+    "path": "assets/backgrounds/corridor_day.webp",
+    "status": "ready",
+    "label": "Коридор, день",
+    "fallback": "gradient",
+    "hotspots": [],
+    "preferredSize": {
+      "width": 941,
+      "height": 1672
+    },
+    "format": "webp"
+  },
+  "forest_edge_day": {
+    "path": "assets/backgrounds/forest_edge_day.webp",
+    "status": "ready",
+    "label": "Опушка, день",
+    "fallback": "gradient",
+    "hotspots": [
+      {
+        "id": "flower1",
+        "x": 0.28,
+        "y": 0.67
+      },
+      {
+        "id": "flower2",
+        "x": 0.72,
+        "y": 0.58
+      },
+      {
+        "id": "flower3",
+        "x": 0.57,
+        "y": 0.42
+      },
+      {
+        "id": "tracks",
+        "x": 0.5,
+        "y": 0.32
+      }
+    ],
+    "preferredSize": {
+      "width": 941,
+      "height": 1672
+    },
+    "format": "webp"
+  },
+  "hidden_clearing_day": {
+    "path": "assets/backgrounds/hidden_clearing_day.webp",
+    "status": "ready",
+    "label": "Скрытая поляна, день",
+    "fallback": "gradient",
+    "hotspots": [
+      {
+        "id": "baby",
+        "x": 0.47,
+        "y": 0.69
+      },
+      {
+        "id": "arch",
+        "x": 0.5,
+        "y": 0.42
+      },
+      {
+        "id": "crystal",
+        "x": 0.71,
+        "y": 0.78
+      }
+    ],
+    "preferredSize": {
+      "width": 941,
+      "height": 1672
+    },
+    "format": "webp"
+  },
+  "hidden_clearing_night": {
+    "path": "assets/backgrounds/hidden_clearing_night.webp",
+    "status": "ready",
+    "label": "Скрытая поляна, ночь",
+    "fallback": "gradient",
+    "hotspots": [
+      {
+        "id": "life",
+        "x": 0.29,
+        "y": 0.63
+      },
+      {
+        "id": "light",
+        "x": 0.72,
+        "y": 0.63
+      },
+      {
+        "id": "bond",
+        "x": 0.5,
+        "y": 0.29
+      }
+    ],
+    "preferredSize": {
+      "width": 941,
+      "height": 1672
+    },
+    "format": "webp"
+  },
+  "sanctuary_day": {
+    "path": "assets/backgrounds/sanctuary_day.webp",
+    "status": "ready",
+    "label": "Заповедник, день",
+    "fallback": "gradient",
+    "hotspots": [
+      {
+        "id": "slab",
+        "x": 0.19,
+        "y": 0.65
+      },
+      {
+        "id": "family",
+        "x": 0.72,
+        "y": 0.55
+      },
+      {
+        "id": "creatures",
+        "x": 0.33,
+        "y": 0.48
+      }
+    ],
+    "preferredSize": {
+      "width": 941,
+      "height": 1672
+    },
+    "format": "webp"
+  },
+  "birthday_room_evening": {
+    "path": "assets/backgrounds/birthday_room_evening.webp",
+    "status": "ready",
+    "label": "Праздничная комната, вечер",
+    "fallback": "gradient",
+    "hotspots": [
+      {
+        "id": "friends",
+        "x": 0.5,
+        "y": 0.46
+      },
+      {
+        "id": "cake",
+        "x": 0.5,
+        "y": 0.72
+      }
+    ],
+    "preferredSize": {
+      "width": 941,
+      "height": 1672
+    },
+    "format": "webp"
+  }
+}

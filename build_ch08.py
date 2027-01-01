@@ -1,0 +1,31 @@
+from build_story import *
+chapter=part(src,'# Глава VIII. Забытый заповедник','# Глава IX.')
+section=lambda a,b=None:part(chapter,'## '+a,'## '+b if b else None)
+b=Builder('ch08','Забытый заповедник')
+intro=section('1. По другую сторону','2. Каменная плита')
+b.scene('intro',part(intro,'Фон: скрытая зелёная долина / заповедник.','**Действия свободного осмотра'),next='sanctuary_hub',bg='sanctuary_day')
+acts=[b.action('Осмотреть старую плиту.','slab'),b.action('Подойти к лукотрусам.','bowtruckles'),b.action('Погладить пушишка.','puffskein'),b.action('Понаблюдать за дириколами.','diricawls'),b.action('Подойти к семье лунтелят.','family_intro',{'not':eq('flags.baby_with_family')}),b.action('Посмотреть на семью.','family_repeat',eq('flags.baby_with_family')),b.action('Покинуть заповедник.','exit',eq('flags.baby_with_family'))]
+b.hub('sanctuary_hub','В долине можно осмотреться и подойти к семье малыша.',acts,bg='sanctuary_day')
+slab=section('2. Каменная плита','3. Обитатели долины')
+s=b.scene('slab',part(slab,'Фон: заповедник, при чтении — крупный план старой каменной плиты, либо текст поверх фона.','Не добавлять имя смотрителя'),bg='sanctuary_day',effects=[{'add':'journal','value':'Заповедник — убежище для существ, которым нужен покой'}])
+b.choice(s,[('Вернуться в долину.','sanctuary_hub',None,None)])
+creatures=section('3. Обитатели долины','4. Семья')
+for id,start,end in [('bowtruckles','Лукотрусы','Пушишек'),('puffskein','Пушишек','Дириколы'),('diricawls','Дириколы',None)]:
+ t=part(creatures,'### '+start,'### '+end if end else '[ВИЗУАЛ VIII.3')
+ s=b.scene(id,t.split('Повтор:',1)[0],bg='sanctuary_day')
+ b.choice(s,[('Вернуться в долину.','sanctuary_hub',None,None)])
+family=section('4. Семья')
+s=b.scene('family_intro',part(family,'Фон: заповедник; при необходимости тот же фон с фокусом на лунтелятах.','**Действие:** Отдать оставшийся корм.'),bg='sanctuary_day')
+b.choice(s,[('Отдать оставшийся корм.','family_feed',eq('flags.feed_reserve'),None)])
+s=b.scene('family_feed',part(family,'**Действие:** Отдать оставшийся корм.','**Выбор:**'),bg='sanctuary_day',effects=[fx('flags.feed_reserve',False),fx('flags.family_fed'),{'remove':'inventory','value':'plant_feed'}])
+opts=part(family,'**Выбор:**','**Общее продолжение:**');items=[]
+for i,ch in enumerate(re.split(r'(?m)^- ',opts)[1:],1):
+ id=f'farewell_choice{i}';b.scene(id,'\n'.join(ch.splitlines()[1:]),next='family_farewell',bg='sanctuary_day');items.append((ch.splitlines()[0].strip(),id,None,None))
+b.choice(s,items)
+farewell=part(family,'**Общее продолжение:**','Состояние: малыш возвращён семье.')
+s=b.scene('family_farewell',farewell,bg='sanctuary_day',effects=[fx('flags.baby_with_family')])
+b.choice(s,[('Ещё немного осмотреться.','sanctuary_hub',None,None),('Покинуть заповедник.','exit',None,None)])
+s=b.scene('family_repeat','Малыш поднимает голову, замечает тебя и остаётся рядом с сородичами.',bg='sanctuary_day')
+b.choice(s,[('Вернуться в долину.','sanctuary_hub',None,None)])
+b.scene('exit','**Джервис Уоттс (мысли):** *Пожалуй, пора и мне домой.*',next='ch09.intro',bg='sanctuary_day',redirects=[{'conditions':eq('flags.free_mode'),'next':'ch09.free_hub'}])
+save(b,'intro')

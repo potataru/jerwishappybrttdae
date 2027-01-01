@@ -1,0 +1,77 @@
+{
+  "common_room_dialogue_day.webp": {
+    "width": 941,
+    "height": 1672,
+    "ratio": 0.5628
+  },
+  "greenhouse_dialogue.webp": {
+    "width": 941,
+    "height": 1671,
+    "ratio": 0.5631
+  },
+  "bedroom_night.webp": {
+    "width": 941,
+    "height": 1671,
+    "ratio": 0.5631
+  },
+  "greenhouse_overview_day.webp": {
+    "width": 941,
+    "height": 1671,
+    "ratio": 0.5631
+  },
+  "courtyard_overview.webp": {
+    "width": 941,
+    "height": 1672,
+    "ratio": 0.5628
+  },
+  "library_dialogue.webp": {
+    "width": 941,
+    "height": 1672,
+    "ratio": 0.5628
+  },
+  "common_room_dialogue_night.webp": {
+    "width": 941,
+    "height": 1672,
+    "ratio": 0.5628
+  },
+  "stadium_overview.webp": {
+    "width": 941,
+    "height": 1672,
+    "ratio": 0.5628
+  },
+  "stadium_dialogue.webp": {
+    "width": 941,
+    "height": 1671,
+    "ratio": 0.5631
+  },
+  "bedroom_day.webp": {
+    "width": 941,
+    "height": 1672,
+    "ratio": 0.5628
+  },
+  "library_overview.webp": {
+    "width": 941,
+    "height": 1672,
+    "ratio": 0.5628
+  },
+  "greenhouse_overview_night.webp": {
+    "width": 1086,
+    "height": 1448,
+    "ratio": 0.75
+  },
+  "common_room_overview.webp": {
+    "width": 1086,
+    "height": 1448,
+    "ratio": 0.75
+  },
+  "great_hall_dialogue.webp": {
+    "width": 941,
+    "height": 1672,
+    "ratio": 0.5628
+  },
+  "courtyard_dialogue.webp": {
+    "width": 941,
+    "height": 1671,
+    "ratio": 0.5631
+  }
+}
