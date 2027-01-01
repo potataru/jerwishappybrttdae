@@ -743,6 +743,19 @@ window.JERVIS.chapters.ch09 = {
           }
         },
         {
+          "id": "Поговорить__Изабелла_Моррей",
+          "text": "Поговорить: Изабелла Моррей",
+          "next": "ch09.talk_izzy",
+          "conditions": {
+            "not": {
+              "eq": [
+                "flags.party_talk_izzy",
+                true
+              ]
+            }
+          }
+        },
+        {
           "id": "Поговорить__Аделин_Эйвери",
           "text": "Поговорить: Аделин Эйвери",
           "next": "ch09.talk_adi",
@@ -1726,23 +1739,23 @@ window.JERVIS.chapters.ch09 = {
     "ch09.talk_izzy": {
       "id": "ch09.talk_izzy",
       "type": "dialogue",
-      "title": "День рождения",
-      "background": "birthday_room_evening",
       "lines": [
         {
-          "id": "ch09.talk_izzy.return",
-          "speaker": "narrator",
-          "emotion": "neutral",
-          "text": "Ты вернулся к друзьям."
+          "speaker": "izzy",
+          "emotion": "smile",
+          "text": "С днём рождения, Джер!  Желаю тебе побольше счастливых моментов, приятных неожиданностей, верных людей рядом и исполнения даже самых безумных желаний. Оставайся собой и береги себя! 🎂🎉🎉🍻",
+          "id": "ch09.talk_izzy.l01"
         }
       ],
+      "title": "Сюрприз",
       "next": "ch09.party_hub",
-      "redirects": [
+      "background": "birthday_room_dialogue_evening",
+      "effects": [
         {
-          "next": "ch09.party_hub"
+          "set": "flags.party_talk_izzy",
+          "value": true
         }
-      ],
-      "legacyRedirect": "ch09.party_hub"
+      ]
     },
     "ch09.izzy_choice1": {
       "id": "ch09.izzy_choice1",
